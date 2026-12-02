@@ -7,7 +7,7 @@ date: last-modified
 bibliography: references.bib
 csl: https://www.zotero.org/styles/apa
 abstract: |
-  <!-- Write last. -->
+  Substance-induced psychosis is defined by its presumed cause, yet a growing body of registry research suggests it is often the first episode of a lasting disorder. This narrative review summarizes evidence on transition from substance-induced psychosis to schizophrenia spectrum and bipolar disorders, with attention to cannabis, and adds a descriptive analysis of 1,394,138 discharges from publicly funded substance use treatment in the United States in 2022 (TEDS-D). In registry studies, roughly one in four people with an induced psychosis later received a schizophrenia spectrum diagnosis, and cannabis carried the highest risk of any substance. In the treatment data, marijuana was reported at admission in 48.6% of episodes with a psychotic disorder diagnosis and 41.1% with a bipolar diagnosis, compared with 26.7% of all others. Adjusted for age group and sex, the odds ratios were 2.78 (95% CI 2.48–3.11) and 2.05 (95% CI 1.84–2.28), rising to 3.27 and 2.44 when cannabis use disorder diagnoses were removed from the comparison group. The evidence is observational throughout, and the case for bipolar disorder is weaker than for psychosis. Clinically, an induced psychosis should prompt sustained follow-up rather than closure.
 ---
 
 ## Introduction
@@ -24,7 +24,7 @@ This review takes up that longitudinal question. It has three aims: (a) to summa
 
 ### Literature selection
 
-<!-- Narrative (non-systematic) review: how sources were chosen. -->
+This is a narrative review. Sources were selected to answer three questions: how substance-induced psychosis is defined and distinguished from independent psychotic disorders, how often it is followed by schizophrenia spectrum or bipolar disorder, and what is known about cannabis exposure and vulnerability. Diagnostic references were drawn from the DSM-5-TR and its companion texts. Primary studies were limited to peer-reviewed work published from 2019 onward with large population, registry, or multisite samples, supplemented by two reviews. Figures reported in this paper were checked against the original abstracts or full texts where these were available.
 
 ### Treatment discharge analysis
 
@@ -52,6 +52,17 @@ or  <- function(r) paste0(p2(r$odds_ratio), " (95% CI ", ci(r$ci_lo, r$ci_hi, p2
 psy <- "Schizophrenia/other psychotic disorders"
 bip <- "Bipolar disorders"
 oth <- "All other diagnoses"
+
+# The abstract is plain YAML and cannot read results/, so its numbers are typed
+# in. Stop the render if they no longer match.
+stopifnot(
+  N(1) == "1,394,138",
+  p1(B(psy)$pct) == "48.6", p1(B(bip)$pct) == "41.1", p1(B(oth)$pct) == "26.7",
+  or(C("adjusted (", psy)) == "2.78 (95% CI 2.48–3.11)",
+  or(C("adjusted (", bip)) == "2.05 (95% CI 1.84–2.28)",
+  p2(C("adjusted, cannabis", psy)$odds_ratio) == "3.27",
+  p2(C("adjusted, cannabis", bip)$odds_ratio) == "2.44"
+)
 ```
 
 The descriptive analysis uses the Treatment Episode Data Set: Discharges (TEDS-D) for 2022, a public-use file of `r N(1)` discharges from state-licensed or certified substance use treatment centers in the United States that receive public funding [@samhsa2024tedsd]. Each record is a treatment episode, not a person, so one person treated twice in the year appears twice.
@@ -145,11 +156,45 @@ Taken together, the two views point in different directions. Starting from the s
 
 ## Critique
 
-<!-- Reverse causation, shared vulnerability, potency measurement, "assuming causality", episode-level data. -->
+### What the studies can and cannot show
+
+Every study reviewed here is observational, so each shows an association, not a cause. Three alternative explanations recur.
+
+The first is reverse causation. Early, unrecognized psychotic symptoms may lead people to use cannabis, rather than the other way round. @myran2023transition acknowledge that the relationship likely runs in both directions, and @trotta2025trauma interpret heavy cannabis use among trauma survivors partly as a way of coping with distress. Registry designs date the diagnosis, not the first symptom, so they cannot rule this out.
+
+The second is shared vulnerability. Most people who use substances never become psychotic, and the risk factors for induced psychosis overlap with those for schizophrenia [@bramness2024sip]. If the same underlying vulnerability raises both the likelihood of heavy cannabis use and the likelihood of psychosis, the association would appear even if cannabis caused nothing. Adjustment for measured confounders does not remove this, because the vulnerability is largely unmeasured.
+
+The third is how exposure is measured. The studies do not measure the same thing. @diforti2019eugei classified potency from national data on the expected THC content of the types of cannabis participants reported using, not from the cannabis itself. @hjorthoj2023cud measured cannabis use disorder as recorded in health registers, which captures only use that came to clinical attention. @trotta2025trauma used standard THC units, a stronger measure of dose, but in a cross-sectional online survey with retrospective trauma reports. Comparing effect sizes across these studies means comparing different exposures.
+
+### Population attributable fractions
+
+The most quotable figures in this literature, such as 12.2% of first-episode psychosis across the EU-GEI sites [@diforti2019eugei] or one fifth of schizophrenia among young Danish men [@hjorthoj2023cud], are population attributable fractions. Both sets of authors state that the figures assume causality. They answer the question "how many cases would be prevented if cannabis were the cause and it were removed," and so they are upper bounds under that assumption, not measured counts of cases caused by cannabis. They are most useful for comparing places and time periods, as both studies do, and least useful as standalone claims.
+
+### Bipolar disorder
+
+The evidence for bipolar disorder is thinner than for schizophrenia. Only one of the primary studies reviewed here reports bipolar outcomes, and in that study the transition rate to bipolar disorder (4.5%) was one sixth of the rate to schizophrenia spectrum disorder [@rognli2023transition]. The treatment discharge data suggest that cannabis is common among people with bipolar disorder in substance use treatment, but those data cannot say whether cannabis preceded the disorder. Claims about cannabis and bipolar disorder should be stated more cautiously than claims about cannabis and psychosis.
+
+### The treatment discharge data
+
+The descriptive analysis has its own weaknesses, several of which follow from what TEDS-D was built to do.
+
+- **Single diagnosis.** `DSMCRIT` records one diagnosis per episode. Only `r num(B(psy)$n)` episodes were recorded with a psychotic disorder and `r num(B(bip)$n)` with a bipolar disorder. Most people with a serious mental illness in substance use treatment are probably recorded under their substance use diagnosis instead, so the two SMI groups may not represent people with SMI in treatment generally.
+- **Missing diagnoses.** `r num(ns$n[1] - ns$n[3])` episodes (`r p1(100 * (ns$n[1] - ns$n[3]) / ns$n[1])`%) had no usable diagnosis and were excluded from the diagnosis analyses. If missingness differs by state or program type, the remaining records may be unrepresentative.
+- **A blunt co-occurrence flag.** `PSYPROB` records any co-occurring mental disorder, from anxiety to schizophrenia, in a single yes-or-no item. That is likely why cannabis did not stand out in @tbl-cooccurrence: a specific link to psychosis is diluted by common disorders such as depression and anxiety.
+- **Episodes, not people.** One person can contribute several episodes in a year, which inflates precision and gives frequent users of treatment more weight.
+- **Not a probability sample.** TEDS-D covers publicly funded treatment and states report differently [@samhsa2024tedsd]. The confidence intervals describe uncertainty within this dataset, not uncertainty about the national population.
+- **Reported use, not measured use.** `MARFLG` records whether marijuana was reported at admission, not how much, how potent, or whether it was used before the mental disorder began.
+- **Limited adjustment.** The models adjust for age group and sex only. Other factors, such as other substances, housing, or criminal justice referral, were not modeled.
 
 ## Limitations
 
+This is a narrative review, not a systematic one. Sources were chosen by a single author to address the questions in the Introduction, without a registered protocol, a reproducible search strategy, or a formal risk-of-bias assessment, so the selection may favor prominent, large, and recent studies. The review relies on published summaries for some figures; in particular, the substance-specific transition rates attributed to @rognli2023transition were taken from the full text and were not re-checked against it for this version. The treatment discharge analysis is descriptive. It describes patterns in one year of administrative data and is not designed to test whether cannabis causes serious mental illness.
+
 ## Conclusion
+
+The evidence reviewed here supports a cautious but clear conclusion. A substance-induced psychosis is often the first sign of a lasting disorder: roughly one in four people later receive a schizophrenia spectrum diagnosis, and cannabis carries the highest risk of any substance studied [@bramness2024sip; @myran2023transition; @rognli2023transition]. Frequent and high-potency cannabis use is associated with first-episode psychosis, and the association is strongest in young men [@diforti2019eugei; @hjorthoj2023cud]. In national treatment discharge data, cannabis was reported far more often by people whose recorded diagnosis was a psychotic or bipolar disorder, and that gap did not shrink after accounting for age and sex. None of this establishes cause, and the evidence for bipolar disorder is weaker than for psychosis.
+
+For clinical practice, the implication is the one the opening case pointed to. A diagnosis of substance-induced psychosis should mark the beginning of sustained follow-up, not the end of the episode [@bramness2024sip; @rognli2023transition]. Emergency and substance use treatment contacts are an opportunity for counseling and early intervention [@myran2023transition], and screening for childhood trauma in people who present with paranoia may identify those for whom cannabis carries the most risk [@trotta2025trauma].
 
 ## References
 
