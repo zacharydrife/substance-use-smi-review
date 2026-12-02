@@ -1,0 +1,46 @@
+---
+title: "Substance Use and Serious Mental Illness: A Narrative Review with Descriptive Analysis of Treatment Discharge Data"
+author:
+  - name: Zachary D. Rife
+    orcid: 0009-0002-1156-7064
+date: last-modified
+bibliography: references.bib
+csl: https://www.zotero.org/styles/apa
+abstract: |
+  <!-- Write last. -->
+---
+
+## Introduction
+
+<!-- Substance-induced psychosis in the diagnostic system; why it matters for SMI. -->
+
+## Methods
+
+### Literature selection
+
+<!-- Narrative (non-systematic) review: how sources were chosen. -->
+
+### Treatment discharge analysis
+
+<!-- TEDS-D 2022: variables (SUB1, DSMCRIT, PSYPROB, MARFLG), exclusions, Wilson CIs. -->
+
+## Evidence
+
+<!-- Transition from substance-induced psychosis to schizophrenia spectrum and bipolar disorders; cannabis dose-response; population attributable fractions. Summary table. -->
+
+## Analysis
+
+<!-- TEDS-D results: co-occurrence by primary substance; cannabis reported by diagnosis group. -->
+
+## Critique
+
+<!-- Reverse causation, shared vulnerability, potency measurement, "assuming causality", episode-level data. -->
+
+## Limitations
+
+## Conclusion
+
+## References
+
+::: {#refs}
+:::

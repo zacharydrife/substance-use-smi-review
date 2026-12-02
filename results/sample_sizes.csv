@@ -1,0 +1,5 @@
+step,n
+all discharge records,1394138
+A: valid PSYPROB and one of six primary substances,967718
+B: valid DSM diagnosis (DSMCRIT != -9),1112486
+C: B with valid sex,1111905

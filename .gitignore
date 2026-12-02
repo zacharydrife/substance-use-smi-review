@@ -1,0 +1,17 @@
+# Raw data (see data/README.md)
+data/*
+!data/README.md
+
+# Quarto / R build output
+_output/
+_freeze/
+.quarto/
+*_files/
+.Rhistory
+.RData
+.Rproj.user/
+
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb

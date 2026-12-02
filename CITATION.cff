@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Substance Use and Serious Mental Illness: A Narrative Review with Descriptive Analysis of Treatment Discharge Data"
+type: software
+authors:
+  - family-names: Rife
+    given-names: Zachary D.
+    orcid: "https://orcid.org/0009-0002-1156-7064"
+license: CC-BY-4.0
+repository-code: "https://github.com/zacharydrife/substance-use-smi-review"
+keywords:
+  - serious mental illness
+  - substance-induced psychosis
+  - cannabis
+  - schizophrenia
+  - bipolar disorder
+  - TEDS-D

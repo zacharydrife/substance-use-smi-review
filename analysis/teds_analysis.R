@@ -1,0 +1,91 @@
+# Descriptive analysis of TEDS-D 2022 (SAMHSA treatment discharge public-use file).
+#
+#   Rscript analysis/teds_analysis.R
+#
+# Reads data/tedsd_puf_2022.csv and writes three tables to results/:
+#   table_a_cooccurrence_by_substance.csv  co-occurring mental disorder by primary substance
+#   table_b_cannabis_by_diagnosis.csv      marijuana reported at admission by diagnosis group
+#   table_c_adjusted_model.csv             logistic model of (b), adjusted for age group and sex
+#
+# Variable codes follow the TEDS-D 2022 codebook. Unit of analysis is the
+# treatment episode, not the person. Records coded -9 (missing) are excluded
+# per analysis, and the exclusion counts are written alongside each table.
+
+suppressPackageStartupMessages(library(data.table))
+
+data_path <- "data/tedsd_puf_2022.csv"
+out_dir   <- "results"
+if (!file.exists(data_path)) stop("Missing ", data_path, " (see data/README.md)")
+dir.create(out_dir, showWarnings = FALSE)
+
+teds <- fread(data_path, select = c("SUB1", "PSYPROB", "DSMCRIT", "MARFLG", "AGE", "GENDER"))
+n_total <- nrow(teds)
+
+# Wilson score interval for a binomial proportion, returned in percent.
+wilson <- function(k, n, z = qnorm(0.975)) {
+  p <- k / n
+  centre <- (p + z^2 / (2 * n)) / (1 + z^2 / n)
+  half   <- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+  list(pct = 100 * p, lo = 100 * (centre - half), hi = 100 * (centre + half))
+}
+
+# ── A: co-occurring mental and substance use disorder, by primary substance ──
+substances <- c(`2` = "Alcohol", `3` = "Cocaine/crack", `4` = "Marijuana/hashish",
+                `5` = "Heroin", `7` = "Other opiates and synthetics", `10` = "Methamphetamine/speed")
+
+a <- teds[PSYPROB %in% 1:2 & SUB1 %in% as.integer(names(substances)),
+          .(k = sum(PSYPROB == 1), n = .N), by = SUB1]
+a[, substance := substances[as.character(SUB1)]]
+a[, c("pct", "ci_lo", "ci_hi") := wilson(k, n)]
+setorder(a, -pct)
+fwrite(a[, .(substance, cooccurring = k, n, pct, ci_lo, ci_hi)],
+       file.path(out_dir, "table_a_cooccurrence_by_substance.csv"))
+
+# ── B: marijuana reported at admission, by DSM diagnosis group ──────────────
+dx <- teds[DSMCRIT != -9]
+dx[, group := fcase(DSMCRIT == 16, "Schizophrenia/other psychotic disorders",
+                    DSMCRIT == 17, "Bipolar disorders",
+                    default = "All other diagnoses")]
+b <- dx[, .(k = sum(MARFLG == 1), n = .N), by = group]
+b[, c("pct", "ci_lo", "ci_hi") := wilson(k, n)]
+b[, ratio_vs_other := pct / b[group == "All other diagnoses", pct]]
+b[, group := factor(group, c("Schizophrenia/other psychotic disorders", "Bipolar disorders", "All other diagnoses"))]
+setorder(b, group)
+fwrite(b[, .(group, marijuana_reported = k, n, pct, ci_lo, ci_hi, ratio_vs_other)],
+       file.path(out_dir, "table_b_cannabis_by_diagnosis.csv"))
+
+# ── C: logistic model of (B), adjusted for age group and sex ─────────────────
+# Young men both use more cannabis and have higher rates of first-episode
+# psychosis, so the crude gap in (B) may partly reflect age and sex.
+m <- dx[GENDER %in% 1:2]
+m[, `:=`(group = relevel(factor(group), ref = "All other diagnoses"),
+         age   = factor(AGE),
+         sex   = factor(GENDER, levels = 1:2, labels = c("Male", "Female")),
+         y     = as.integer(MARFLG == 1))]
+
+fit_crude <- glm(y ~ group, family = binomial, data = m)
+fit_adj   <- glm(y ~ group + age + sex, family = binomial, data = m)
+
+or_table <- function(fit, label) {
+  est <- coef(summary(fit))
+  rows <- grep("^group", rownames(est))
+  b  <- est[rows, "Estimate"]; se <- est[rows, "Std. Error"]
+  data.table(model = label, term = sub("^group", "", rownames(est)[rows]),
+             odds_ratio = exp(b), ci_lo = exp(b - 1.96 * se), ci_hi = exp(b + 1.96 * se))
+}
+c_tab <- rbind(or_table(fit_crude, "crude"), or_table(fit_adj, "adjusted (age group + sex)"))
+fwrite(c_tab, file.path(out_dir, "table_c_adjusted_model.csv"))
+
+# ── Exclusions log ───────────────────────────────────────────────────────────
+fwrite(data.table(
+  step = c("all discharge records",
+           "A: valid PSYPROB and one of six primary substances",
+           "B: valid DSM diagnosis (DSMCRIT != -9)",
+           "C: B with valid sex"),
+  n = c(n_total, sum(a$n), nrow(dx), nrow(m))
+), file.path(out_dir, "sample_sizes.csv"))
+
+cat("Wrote tables to", out_dir, "\n")
+print(a[, .(substance, n, pct = round(pct, 1), ci_lo = round(ci_lo, 1), ci_hi = round(ci_hi, 1))])
+print(b[, .(group, n, pct = round(pct, 1), ci_lo = round(ci_lo, 1), ci_hi = round(ci_hi, 1), ratio = round(ratio_vs_other, 2))])
+print(c_tab[, lapply(.SD, function(x) if (is.numeric(x)) round(x, 2) else x)])
