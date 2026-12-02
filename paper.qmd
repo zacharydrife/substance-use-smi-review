@@ -12,7 +12,13 @@ abstract: |
 
 ## Introduction
 
-<!-- Substance-induced psychosis in the diagnostic system; why it matters for SMI. -->
+In 2025, an estimated 18.2 million adults in the United States (6.9%) had a serious mental illness (SMI) in the past year, and about two fifths of them, 7.8 million people, also had a substance use disorder [@samhsa2026nsduh]. National surveys define SMI by functional impairment rather than by diagnosis, so the figure covers more than schizophrenia and bipolar disorder. Even so, it shows how often the two problems arrive together, and it raises a question that is central to clinical work with people who use substances: when psychotic symptoms appear alongside substance use, what is causing them, and what happens next?
+
+The diagnostic system answers the first part of that question with a category of its own. Substance/medication-induced psychotic disorder is one of the few psychotic disorders defined by its presumed cause. The DSM-5-TR requires delusions or hallucinations that develop during or soon after intoxication, withdrawal, or medication exposure, and directs the clinician to rule out an independent psychotic disorder, particularly when symptoms precede the substance use or persist for roughly a month after it ends [@apa2022dsm]. First's [-@first2024handbook] differential diagnosis framework places that exclusion at the very start of assessment: before any primary disorder is considered, the clinician asks whether a substance, a medication, or a general medical condition accounts for the presentation.
+
+Making that exclusion is harder than the criteria suggest. Culture shapes whether an experience is judged pathological at all. The Cultural Formulation Interview asks how the patient, the family, and the wider community understand the problem, what they believe caused it, and what help they expect, which helps separate beliefs shared within a cultural or religious community from delusions [@lewisfernandez2016cfi]. The same questions show whether the patient regards the substance as a problem, a remedy, or an ordinary part of social life. A published clinical case shows the difficulty from the other direction. A married man with a history of bipolar disorder and daily cannabis use developed paranoid and jealous delusions within an hour of smoking, and the delusions cleared within three days [@nau2014psychosis]. The rapid resolution supported a cannabis-induced diagnosis, yet an earlier six-week episode of cannabis-related paranoia and a family history of bipolar disorder left the line between induced and independent psychosis unsettled, and the authors concluded that only longitudinal follow-up could resolve it.
+
+This review takes up that longitudinal question. It has three aims: (a) to summarize recent evidence on how often substance-induced psychosis is followed by schizophrenia spectrum or bipolar disorder, with particular attention to cannabis; (b) to describe how cannabis use and co-occurring mental disorders appear in a national dataset of substance use treatment discharges; and (c) to critique the strength of the evidence, including what association studies can and cannot say about cause.
 
 ## Methods
 
@@ -26,7 +32,39 @@ abstract: |
 
 ## Evidence
 
-<!-- Transition from substance-induced psychosis to schizophrenia spectrum and bipolar disorders; cannabis dose-response; population attributable fractions. Summary table. -->
+### Transition from induced psychosis to serious mental illness
+
+Two large registry studies show that an induced psychosis is often not the end of the story. In Ontario, @myran2023transition followed 9.8 million residents aged 14 to 65 with no history of psychosis from 2008 to 2022. Of 407,737 people with a first emergency department visit for substance use, 13,784 (3.4%) presented with substance-induced psychosis. Within three years, 18.5% of that group transitioned to a schizophrenia spectrum disorder, compared with 0.1% of the general population (age- and sex-adjusted hazard ratio 163.2, 95% CI 156.1–170.5). Visits without psychosis carried a much lower relative risk (3-year risk 1.4%, adjusted hazard ratio 9.8), but because they were far more common they produced more than three times as many transitions in absolute terms (9,969 vs. 3,029).
+
+In Norway, @rognli2023transition followed all 3,187 patients diagnosed with substance-induced psychosis between 2010 and 2015. The six-year cumulative transition rate was 27.6% (95% CI 25.6–29.7) to a schizophrenia spectrum disorder and 4.5% (95% CI 3.6–5.5) to bipolar disorder, a sixfold difference. Most transitions to the schizophrenia spectrum happened quickly, with a median of under one year. Younger age among men and repeated emergency admissions for induced psychosis in both sexes predicted transition to the schizophrenia spectrum, while women carried a higher risk than men of transition to bipolar disorder.
+
+<!-- Rognli substance-specific rates (36%, 32%, 25%) and the median-time figure are
+     from the full text, which is paywalled; carried over from the author's
+     reading and not re-checked against the PDF. -->
+
+These findings agree with a broader pattern. Reviewing registry studies from several countries, @bramness2024sip conclude that around one in four people first diagnosed with an induced psychosis later receive a schizophrenia spectrum diagnosis. Clinical features help only partly in telling the two apart. Compared with primary psychosis, induced episodes tend to begin later in life and show a weaker family history, better insight, fewer positive and negative symptoms, and more anxiety and depression, but timing alone rarely proves cause, newer synthetic drugs often escape routine urine screening, and patients with induced psychosis are frequently lost to follow-up [@fiorentini2021sip].
+
+### Cannabis
+
+Across both registries, cannabis carried the highest risk of any substance. In Ontario, 26.0% of people with cannabis-induced psychosis transitioned within three years (adjusted hazard ratio 241.6, 95% CI 225.5–258.9), and among adolescents aged 14 to 18 the rate was 41.3% for males against 16.8% for females [@myran2023transition]. In Norway, 36% of patients with cannabis-induced psychosis were later diagnosed with a schizophrenia spectrum disorder, followed by psychosis induced by multiple substances (32%) and by amphetamine (25%) [@rognli2023transition].
+
+Studies that begin with cannabis use rather than with induced psychosis point the same way and add a dose dimension. The EU-GEI case-control study compared 901 patients with first-episode psychosis across 11 sites in Europe and Brazil with 1,237 local population controls [@diforti2019eugei]. Daily cannabis use was associated with roughly three times the odds of psychotic disorder compared with never using (adjusted OR 3.2, 95% CI 2.2–4.1), rising to nearly five times for daily use of high-potency cannabis (THC ≥ 10%; adjusted OR 4.8, 95% CI 2.5–6.3). Assuming causality, the authors estimated that removing high-potency cannabis would prevent 12.2% of first-episode cases across all sites, 30.3% in London, and 50.3% in Amsterdam, where high-potency products dominate the market.
+
+A Danish registry study of 6.9 million people adds the role of age and sex [@hjorthoj2023cud]. The association between cannabis use disorder and schizophrenia was slightly stronger in males overall (adjusted HR 2.42 vs. 2.02), but among 16- to 20-year-olds the male rate ratio was more than twice the female (3.84 vs. 1.81). The share of schizophrenia cases attributable to cannabis use disorder rose steadily from 1972 to 2021, reaching 15% among males and about 4% among females by 2021. Assuming causality, the authors estimate that one fifth of schizophrenia cases among young males might be prevented by averting cannabis use disorder.
+
+### Vulnerability
+
+Most people who use substances, even heavily, never become psychotic, and experimental studies giving high doses of amphetamine or cannabis do not produce psychosis in every participant [@bramness2024sip]. Risk factors long tied to schizophrenia, including a family history of psychosis, also raise the risk of induced psychosis, which suggests an underlying vulnerability rather than a purely chemical event. Childhood trauma is one candidate. In 4,736 adults without a prior psychotic disorder, @trotta2025trauma found that emotional and physical abuse were the strongest predictors of paranoia, that cannabis use measured in weekly standard THC units showed its own dose-response relationship with paranoia, and that cannabis amplified the effect of emotional abuse and household discord. Most of the effect of trauma on paranoia was direct, with a small but significant share running through cannabis use. Case reports also describe psychotic reactions to synthetic cannabinoids in people with existing post-traumatic stress disorder or attention-deficit/hyperactivity disorder [@fiorentini2021sip], consistent with greater vulnerability among people with psychiatric comorbidity.
+
+: Summary of primary studies {#tbl-evidence}
+
+| Study | Setting and design | Sample | Key finding |
+|---|---|---|---|
+| @myran2023transition | Ontario, population cohort, 2008–2022 | 9.8 million; 13,784 with induced psychosis | 18.5% transition to schizophrenia spectrum within 3 years (cannabis 26.0%) vs. 0.1% in general population |
+| @rognli2023transition | Norway, national patient registry, 2010–2015 | 3,187 with induced psychosis | 6-year transition 27.6% to schizophrenia spectrum, 4.5% to bipolar disorder |
+| @diforti2019eugei | 11 sites in Europe and Brazil, case-control | 901 cases, 1,237 controls | Daily high-potency use: adjusted OR 4.8; PAF 12.2% overall, assuming causality |
+| @hjorthoj2023cud | Denmark, national registry cohort, 1972–2021 | 6.9 million | Cannabis use disorder PAF for schizophrenia 15% in males, ~4% in females (2021) |
+| @trotta2025trauma | Online cross-sectional survey | 4,736 adults without psychosis | Trauma is the main driver of paranoia; cannabis adds a small indirect effect and amplifies some trauma types |
 
 ## Analysis
 
