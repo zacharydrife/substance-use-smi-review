@@ -28,7 +28,37 @@ This review takes up that longitudinal question. It has three aims: (a) to summa
 
 ### Treatment discharge analysis
 
-<!-- TEDS-D 2022: variables (SUB1, DSMCRIT, PSYPROB, MARFLG), exclusions, Wilson CIs. -->
+```{r}
+#| label: setup
+library(data.table)
+res <- function(f) fread(file.path("results", f))
+ta <- res("table_a_cooccurrence_by_substance.csv")
+tb <- res("table_b_cannabis_by_diagnosis.csv")
+tc <- res("table_c_adjusted_model.csv")
+td <- res("table_d_reference_group.csv")
+ns <- res("sample_sizes.csv")
+
+num <- function(x) format(x, big.mark = ",", scientific = FALSE)
+p1  <- function(x) formatC(x, format = "f", digits = 1)
+p2  <- function(x) formatC(x, format = "f", digits = 2)
+ci  <- function(lo, hi, f = p1) paste0(f(lo), "–", f(hi))
+
+N   <- function(i) num(ns$n[i])
+B   <- function(g) tb[group == g]
+C   <- function(model_prefix, dx_group) tc[startsWith(model, model_prefix) & term == dx_group]
+D   <- function(k) td[kind == k]
+or  <- function(r) paste0(p2(r$odds_ratio), " (95% CI ", ci(r$ci_lo, r$ci_hi, p2), ")")
+
+psy <- "Schizophrenia/other psychotic disorders"
+bip <- "Bipolar disorders"
+oth <- "All other diagnoses"
+```
+
+The descriptive analysis uses the Treatment Episode Data Set: Discharges (TEDS-D) for 2022, a public-use file of `r N(1)` discharges from state-licensed or certified substance use treatment centers in the United States that receive public funding [@samhsa2024tedsd]. Each record is a treatment episode, not a person, so one person treated twice in the year appears twice.
+
+Four variables were used. `SUB1` records the primary substance at admission. `PSYPROB` records whether the client had co-occurring mental and substance use disorders. `DSMCRIT` records a single DSM or ICD diagnosis grouped into 19 categories, two of which are schizophrenia/other psychotic disorders and bipolar disorders. `MARFLG` flags whether marijuana or hashish was reported as the primary, secondary, or tertiary substance at admission. Age group and sex were used as adjustment variables.
+
+Three analyses were run. First, the percentage of episodes with a co-occurring mental disorder was compared across the six most common primary substances (n = `r N(2)`). Second, the percentage of episodes with marijuana reported at admission was compared across three diagnosis groups: psychotic disorders, bipolar disorders, and all other diagnoses (n = `r N(3)`). Third, that comparison was repeated as a logistic regression adjusted for age group and sex (n = `r N(4)`), and then again with cannabis use disorder diagnoses removed from the reference group (n = `r N(5)`). Records coded as missing were excluded from each analysis that used them. Percentages are reported with Wilson 95% confidence intervals and odds ratios with Wald 95% confidence intervals. All analyses were run in R; the code is in `analysis/teds_analysis.R`, and the tables in this section are read directly from its output.
 
 ## Evidence
 
@@ -48,7 +78,7 @@ These findings agree with a broader pattern. Reviewing registry studies from sev
 
 Across both registries, cannabis carried the highest risk of any substance. In Ontario, 26.0% of people with cannabis-induced psychosis transitioned within three years (adjusted hazard ratio 241.6, 95% CI 225.5–258.9), and among adolescents aged 14 to 18 the rate was 41.3% for males against 16.8% for females [@myran2023transition]. In Norway, 36% of patients with cannabis-induced psychosis were later diagnosed with a schizophrenia spectrum disorder, followed by psychosis induced by multiple substances (32%) and by amphetamine (25%) [@rognli2023transition].
 
-Studies that begin with cannabis use rather than with induced psychosis point the same way and add a dose dimension. The EU-GEI case-control study compared 901 patients with first-episode psychosis across 11 sites in Europe and Brazil with 1,237 local population controls [@diforti2019eugei]. Daily cannabis use was associated with roughly three times the odds of psychotic disorder compared with never using (adjusted OR 3.2, 95% CI 2.2–4.1), rising to nearly five times for daily use of high-potency cannabis (THC ≥ 10%; adjusted OR 4.8, 95% CI 2.5–6.3). Assuming causality, the authors estimated that removing high-potency cannabis would prevent 12.2% of first-episode cases across all sites, 30.3% in London, and 50.3% in Amsterdam, where high-potency products dominate the market.
+Studies that begin with cannabis use rather than with induced psychosis point the same way and add a dose dimension. The EU-GEI case-control study compared 901 patients with first-episode psychosis across 11 sites in Europe and Brazil with 1,237 local population controls [@diforti2019eugei]. Daily cannabis use was associated with roughly three times the odds of psychotic disorder compared with never using (adjusted OR 3.2, 95% CI 2.2–4.1), rising to nearly five times for daily use of high-potency cannabis (THC ≥ 10%; adjusted OR 4.8, 95% CI 2.5–6.3). Assuming causality, the authors estimated that removing high-potency cannabis would prevent 12.2% of first-episode cases across all sites, 30.3% in London, and 50.3% in Amsterdam.
 
 A Danish registry study of 6.9 million people adds the role of age and sex [@hjorthoj2023cud]. The association between cannabis use disorder and schizophrenia was slightly stronger in males overall (adjusted HR 2.42 vs. 2.02), but among 16- to 20-year-olds the male rate ratio was more than twice the female (3.84 vs. 1.81). The share of schizophrenia cases attributable to cannabis use disorder rose steadily from 1972 to 2021, reaching 15% among males and about 4% among females by 2021. Assuming causality, the authors estimate that one fifth of schizophrenia cases among young males might be prevented by averting cannabis use disorder.
 
@@ -68,7 +98,50 @@ Most people who use substances, even heavily, never become psychotic, and experi
 
 ## Analysis
 
-<!-- TEDS-D results: co-occurrence by primary substance; cannabis reported by diagnosis group. -->
+### Co-occurring disorders by primary substance
+
+Co-occurring mental and substance use disorders were common for every primary substance, ranging from `r p1(min(ta$pct))`% to `r p1(max(ta$pct))`% (@tbl-cooccurrence). Episodes with cocaine as the primary substance had the highest rate. Episodes with marijuana as the primary substance were not elevated: at `r p1(ta[substance == "Marijuana/hashish", pct])`%, they sat near the bottom of the range, alongside methamphetamine and other opiates.
+
+```{r}
+#| label: tbl-cooccurrence
+#| tbl-cap: "Co-occurring mental and substance use disorders, by primary substance at admission"
+knitr::kable(
+  ta[, .(`Primary substance` = substance, Episodes = num(n),
+         `Co-occurring, %` = p1(pct), `95% CI` = ci(ci_lo, ci_hi))],
+  align = "lrrr"
+)
+```
+
+### Cannabis by diagnosis group
+
+The picture changes when the starting point is diagnosis rather than substance (@tbl-cannabis). Marijuana was reported at admission in `r p1(B(psy)$pct)`% of episodes with a psychotic disorder diagnosis and `r p1(B(bip)$pct)`% of episodes with a bipolar diagnosis, compared with `r p1(B(oth)$pct)`% of all other episodes. That is `r p2(B(psy)$ratio_vs_other)` and `r p2(B(bip)$ratio_vs_other)` times the reference rate.
+
+```{r}
+#| label: tbl-cannabis
+#| tbl-cap: "Marijuana reported at admission, by diagnosis group"
+knitr::kable(
+  tb[, .(`Diagnosis group` = group, Episodes = num(n),
+         `Marijuana reported, %` = p1(pct), `95% CI` = ci(ci_lo, ci_hi),
+         `Ratio to all other` = p2(ratio_vs_other))],
+  align = "lrrrr"
+)
+```
+
+Age and sex shape both cannabis use and psychosis risk, and the strongest cannabis–schizophrenia associations are found in young men [@myran2023transition; @hjorthoj2023cud], so the gap could reflect age and sex rather than diagnosis. It does not (@tbl-model). Adjusting for age group and sex slightly strengthened both associations: the odds of marijuana being reported were `r or(C("adjusted (", psy))` for psychotic disorders and `r or(C("adjusted (", bip))` for bipolar disorders, against crude odds ratios of `r p2(C("crude", psy)$odds_ratio)` and `r p2(C("crude", bip)$odds_ratio)`.
+
+The reference group needs a closer look, because this is a substance use treatment dataset. About `r p1(D("Other substance use diagnoses")$share_of_reference)`% of the reference group had a substance use diagnosis other than cannabis, `r p1(D("Other mental health diagnoses")$share_of_reference)`% had another mental health diagnosis, and `r p1(D("Cannabis use disorder diagnoses")$share_of_reference)`% had a cannabis use disorder diagnosis. That last subgroup reported marijuana in `r p1(D("Cannabis use disorder diagnoses")$pct)`% of episodes and pulls the reference rate up. With cannabis use disorder diagnoses removed, the adjusted odds ratios rose to `r or(C("adjusted, cannabis", psy))` for psychotic disorders and `r or(C("adjusted, cannabis", bip))` for bipolar disorders. Even episodes with other mental health diagnoses reported marijuana less often (`r p1(D("Other mental health diagnoses")$pct)`%) than either SMI group.
+
+```{r}
+#| label: tbl-model
+#| tbl-cap: "Odds of marijuana reported at admission, relative to all other diagnoses"
+knitr::kable(
+  tc[order(match(model, unique(model)), term != psy)][, .(Model = model, `Diagnosis group` = term,
+         `Odds ratio` = p2(odds_ratio), `95% CI` = ci(ci_lo, ci_hi, p2))],
+  align = "llrr"
+)
+```
+
+Taken together, the two views point in different directions. Starting from the substance, cannabis does not stand out for co-occurring disorders in general. Starting from the diagnosis, cannabis is markedly more common among people with psychotic and bipolar disorders than among other people in treatment. This fits the literature reviewed above, which links cannabis to psychotic disorders in particular rather than to mental illness in general. The broad `PSYPROB` flag cannot detect that specificity, a limitation taken up in the Critique.
 
 ## Critique
 

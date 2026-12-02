@@ -3,3 +3,5 @@ crude,Bipolar disorders,1.91798391617631,1.72872458768277,2.12796319837274
 crude,Schizophrenia/other psychotic disorders,2.59934739748705,2.3276909647268,2.90270787454627
 adjusted (age group + sex),Bipolar disorders,2.05080592548134,1.84238853929727,2.28280020977202
 adjusted (age group + sex),Schizophrenia/other psychotic disorders,2.77726276496618,2.48191982943764,3.10775085245815
+"adjusted, cannabis diagnoses excluded from reference",Bipolar disorders,2.43607501068717,2.19049398327942,2.7091886592676
+"adjusted, cannabis diagnoses excluded from reference",Schizophrenia/other psychotic disorders,3.26521558198351,2.91961000422737,3.65173183452266

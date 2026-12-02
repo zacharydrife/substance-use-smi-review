@@ -2,10 +2,13 @@
 #
 #   Rscript analysis/teds_analysis.R
 #
-# Reads data/tedsd_puf_2022.csv and writes three tables to results/:
+# Reads data/tedsd_puf_2022.csv and writes these tables to results/:
 #   table_a_cooccurrence_by_substance.csv  co-occurring mental disorder by primary substance
 #   table_b_cannabis_by_diagnosis.csv      marijuana reported at admission by diagnosis group
-#   table_c_adjusted_model.csv             logistic model of (b), adjusted for age group and sex
+#   table_c_adjusted_model.csv             logistic model of (b), adjusted for age group and sex,
+#                                          plus a sensitivity model without cannabis diagnoses
+#   table_d_reference_group.csv            composition of the reference group in (b)
+#   sample_sizes.csv                       records used at each step
 #
 # Variable codes follow the TEDS-D 2022 codebook. Unit of analysis is the
 # treatment episode, not the person. Records coded -9 (missing) are excluded
@@ -73,16 +76,36 @@ or_table <- function(fit, label) {
   data.table(model = label, term = sub("^group", "", rownames(est)[rows]),
              odds_ratio = exp(b), ci_lo = exp(b - 1.96 * se), ci_hi = exp(b + 1.96 * se))
 }
-c_tab <- rbind(or_table(fit_crude, "crude"), or_table(fit_adj, "adjusted (age group + sex)"))
+# Sensitivity: the reference group includes cannabis dependence (7) and
+# cannabis abuse (10) diagnoses, which inflate its marijuana rate. Refit
+# without them to see how much they pull the odds ratios down.
+fit_sens <- glm(y ~ group + age + sex, family = binomial, data = m[!DSMCRIT %in% c(7, 10)])
+
+c_tab <- rbind(or_table(fit_crude, "crude"),
+               or_table(fit_adj, "adjusted (age group + sex)"),
+               or_table(fit_sens, "adjusted, cannabis diagnoses excluded from reference"))
 fwrite(c_tab, file.path(out_dir, "table_c_adjusted_model.csv"))
+
+# ── D: what the reference group in (B) is made of ────────────────────────────
+ref <- dx[group == "All other diagnoses"]
+ref[, kind := fcase(DSMCRIT %in% c(7, 10), "Cannabis use disorder diagnoses",
+                    DSMCRIT <= 13,         "Other substance use diagnoses",
+                    default =              "Other mental health diagnoses")]
+d_tab <- ref[, .(k = sum(MARFLG == 1), n = .N), by = kind]
+d_tab[, c("pct", "ci_lo", "ci_hi") := wilson(k, n)]
+d_tab[, share_of_reference := 100 * n / sum(n)]
+setorder(d_tab, -n)
+fwrite(d_tab[, .(kind, marijuana_reported = k, n, share_of_reference, pct, ci_lo, ci_hi)],
+       file.path(out_dir, "table_d_reference_group.csv"))
 
 # ── Exclusions log ───────────────────────────────────────────────────────────
 fwrite(data.table(
   step = c("all discharge records",
            "A: valid PSYPROB and one of six primary substances",
            "B: valid DSM diagnosis (DSMCRIT != -9)",
-           "C: B with valid sex"),
-  n = c(n_total, sum(a$n), nrow(dx), nrow(m))
+           "C: B with valid sex",
+           "C sensitivity: C without cannabis diagnoses (DSMCRIT 7, 10)"),
+  n = c(n_total, sum(a$n), nrow(dx), nrow(m), nrow(m[!DSMCRIT %in% c(7, 10)]))
 ), file.path(out_dir, "sample_sizes.csv"))
 
 cat("Wrote tables to", out_dir, "\n")
