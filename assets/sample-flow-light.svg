@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="352" viewBox="0 0 1200 352" role="img" aria-labelledby="flow-t flow-d">
+  <title id="flow-t">Records used per analysis</title>
+  <desc id="flow-d">All discharge records: 1,394,138; Analysis A · co-occurrence by substance: 967,718; Analysis B · cannabis by diagnosis: 1,112,486; Analysis C · logistic model: 1,111,905; Sensitivity · cannabis dx removed: 1,033,809.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="352" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    .fade { animation: fade .8s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @keyframes fade { from { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="352" fill="url(#bg)"/>
+    <rect width="1200" height="3" fill="url(#acc)"/>
+    <text class="mono" x="56" y="54" font-size="14" fill="#0e7490">// collection · records used per analysis</text>
+    <text class="sans" x="450" y="96" font-size="15" fill="#334155" text-anchor="end">All discharge records</text>
+    <text class="mono" x="450" y="113" font-size="11" fill="#64748b" text-anchor="end">starting file</text>
+    <rect x="470" y="84" width="560" height="24" rx="4" fill="#e2e8f0"/>
+    <rect class="grow" style="animation-delay:0.20s" x="470" y="84" width="560.0" height="24" rx="4" fill="#94a3b8"/>
+    <text class="sans fade" style="animation-delay:1.20s" x="1044" y="101" font-size="15" font-weight="700" fill="#0f172a">1,394,138</text>
+    <text class="mono fade" style="animation-delay:1.20s" x="1160" y="101" font-size="12" fill="#475569" text-anchor="end">100%</text>
+    <text class="sans" x="450" y="140" font-size="15" fill="#334155" text-anchor="end">Analysis A · co-occurrence by substance</text>
+    <text class="mono" x="450" y="157" font-size="11" fill="#64748b" text-anchor="end">valid PSYPROB, six primary substances</text>
+    <rect x="470" y="128" width="560" height="24" rx="4" fill="#e2e8f0"/>
+    <rect class="grow" style="animation-delay:0.35s" x="470" y="128" width="388.7" height="24" rx="4" fill="#6366f1"/>
+    <text class="sans fade" style="animation-delay:1.35s" x="1044" y="145" font-size="15" font-weight="700" fill="#0f172a">967,718</text>
+    <text class="mono fade" style="animation-delay:1.35s" x="1160" y="145" font-size="12" fill="#475569" text-anchor="end">69%</text>
+    <text class="sans" x="450" y="184" font-size="15" fill="#334155" text-anchor="end">Analysis B · cannabis by diagnosis</text>
+    <text class="mono" x="450" y="201" font-size="11" fill="#64748b" text-anchor="end">valid DSMCRIT</text>
+    <rect x="470" y="172" width="560" height="24" rx="4" fill="#e2e8f0"/>
+    <rect class="grow" style="animation-delay:0.50s" x="470" y="172" width="446.9" height="24" rx="4" fill="#0891b2"/>
+    <text class="sans fade" style="animation-delay:1.50s" x="1044" y="189" font-size="15" font-weight="700" fill="#0f172a">1,112,486</text>
+    <text class="mono fade" style="animation-delay:1.50s" x="1160" y="189" font-size="12" fill="#475569" text-anchor="end">80%</text>
+    <text class="sans" x="450" y="228" font-size="15" fill="#334155" text-anchor="end">Analysis C · logistic model</text>
+    <text class="mono" x="450" y="245" font-size="11" fill="#64748b" text-anchor="end">B with valid sex</text>
+    <rect x="470" y="216" width="560" height="24" rx="4" fill="#e2e8f0"/>
+    <rect class="grow" style="animation-delay:0.65s" x="470" y="216" width="446.6" height="24" rx="4" fill="#0891b2"/>
+    <text class="sans fade" style="animation-delay:1.65s" x="1044" y="233" font-size="15" font-weight="700" fill="#0f172a">1,111,905</text>
+    <text class="mono fade" style="animation-delay:1.65s" x="1160" y="233" font-size="12" fill="#475569" text-anchor="end">80%</text>
+    <text class="sans" x="450" y="272" font-size="15" fill="#334155" text-anchor="end">Sensitivity · cannabis dx removed</text>
+    <text class="mono" x="450" y="289" font-size="11" fill="#64748b" text-anchor="end">C without DSMCRIT 7, 10</text>
+    <rect x="470" y="260" width="560" height="24" rx="4" fill="#e2e8f0"/>
+    <rect class="grow" style="animation-delay:0.80s" x="470" y="260" width="415.3" height="24" rx="4" fill="#9333ea"/>
+    <text class="sans fade" style="animation-delay:1.80s" x="1044" y="277" font-size="15" font-weight="700" fill="#0f172a">1,033,809</text>
+    <text class="mono fade" style="animation-delay:1.80s" x="1160" y="277" font-size="12" fill="#475569" text-anchor="end">74%</text>
+    <text class="mono" x="56" y="320" font-size="12" fill="#64748b">unit = treatment episode, not person · records coded -9 (missing) excluded per analysis, not listwise</text>
+    <text class="mono" x="56" y="336" font-size="12" fill="#64748b">source: results/sample_sizes.csv · analysis/teds_analysis.R</text>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="351" rx="18" fill="none" stroke="#cbd5e1"/>
+</svg>

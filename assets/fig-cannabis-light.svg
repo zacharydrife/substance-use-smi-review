@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="can-t can-d">
+  <title id="can-t">Marijuana reported at admission by diagnosis group</title>
+  <desc id="can-d">Psychotic disorders 48.6% (95% CI 45.8–51.3); Bipolar disorders 41.1% (95% CI 38.6–43.6); All other diagnoses 26.7% (95% CI 26.6–26.7).</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="330" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    .fade { animation: fade .8s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @keyframes fade { from { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="330" fill="url(#bg)"/>
+    <rect width="1200" height="3" fill="url(#acc)"/>
+    <text class="mono" x="56" y="54" font-size="14" fill="#0e7490">// finding 2 · starting from the diagnosis</text>
+    <text class="sans" x="56" y="88" font-size="24" font-weight="700" fill="#0f172a">Marijuana reported at admission, by recorded diagnosis</text>
+    <line x1="400" y1="110" x2="400" y2="268" stroke="#e2e8f0"/><text class="sans" x="400" y="286" font-size="13" fill="#475569" text-anchor="middle">0%</text>
+    <line x1="510" y1="110" x2="510" y2="268" stroke="#e2e8f0"/><text class="sans" x="510" y="286" font-size="13" fill="#475569" text-anchor="middle">10%</text>
+    <line x1="620" y1="110" x2="620" y2="268" stroke="#e2e8f0"/><text class="sans" x="620" y="286" font-size="13" fill="#475569" text-anchor="middle">20%</text>
+    <line x1="730" y1="110" x2="730" y2="268" stroke="#e2e8f0"/><text class="sans" x="730" y="286" font-size="13" fill="#475569" text-anchor="middle">30%</text>
+    <line x1="840" y1="110" x2="840" y2="268" stroke="#e2e8f0"/><text class="sans" x="840" y="286" font-size="13" fill="#475569" text-anchor="middle">40%</text>
+    <line x1="950" y1="110" x2="950" y2="268" stroke="#e2e8f0"/><text class="sans" x="950" y="286" font-size="13" fill="#475569" text-anchor="middle">50%</text>
+    <line x1="1060" y1="110" x2="1060" y2="268" stroke="#e2e8f0"/><text class="sans" x="1060" y="286" font-size="13" fill="#475569" text-anchor="middle">60%</text>
+    <text class="sans" x="380" y="132" font-size="16" fill="#334155" text-anchor="end">Psychotic disorders</text>
+    <text class="mono" x="380" y="149" font-size="11" fill="#64748b" text-anchor="end">n = 1,264</text>
+    <rect class="grow" style="animation-delay:0.20s" x="400" y="118" width="534.3" height="28" rx="4" fill="#0891b2"/>
+    <g class="fade" style="animation-delay:1.40s" stroke="#0f172a" stroke-width="2"><line x1="904.1" y1="132" x2="964.6" y2="132"/><line x1="904.1" y1="125" x2="904.1" y2="139"/><line x1="964.6" y1="125" x2="964.6" y2="139"/></g>
+    <text class="sans fade" style="animation-delay:1.40s" x="978.6" y="138" font-size="16" font-weight="700" fill="#0f172a">48.6%<tspan font-weight="400" fill="#475569" font-size="14">  ·  1.82× reference</tspan></text>
+    <text class="sans" x="380" y="182" font-size="16" fill="#334155" text-anchor="end">Bipolar disorders</text>
+    <text class="mono" x="380" y="199" font-size="11" fill="#64748b" text-anchor="end">n = 1,476</text>
+    <rect class="grow" style="animation-delay:0.40s" x="400" y="168" width="451.6" height="28" rx="4" fill="#9333ea"/>
+    <g class="fade" style="animation-delay:1.60s" stroke="#0f172a" stroke-width="2"><line x1="824.3" y1="182" x2="879.5" y2="182"/><line x1="824.3" y1="175" x2="824.3" y2="189"/><line x1="879.5" y1="175" x2="879.5" y2="189"/></g>
+    <text class="sans fade" style="animation-delay:1.60s" x="893.5" y="188" font-size="16" font-weight="700" fill="#0f172a">41.1%<tspan font-weight="400" fill="#475569" font-size="14">  ·  1.54× reference</tspan></text>
+    <text class="sans" x="380" y="232" font-size="16" fill="#334155" text-anchor="end">All other diagnoses</text>
+    <text class="mono" x="380" y="249" font-size="11" fill="#64748b" text-anchor="end">n = 1,109,746</text>
+    <rect class="grow" style="animation-delay:0.60s" x="400" y="218" width="293.2" height="28" rx="4" fill="#94a3b8"/>
+    <g class="fade" style="animation-delay:1.80s" stroke="#0f172a" stroke-width="2"><line x1="692.3" y1="232" x2="694.1" y2="232"/><line x1="692.3" y1="225" x2="692.3" y2="239"/><line x1="694.1" y1="225" x2="694.1" y2="239"/></g>
+    <text class="sans fade" style="animation-delay:1.80s" x="708.1" y="238" font-size="16" font-weight="700" fill="#0f172a">26.7%<tspan font-weight="400" fill="#475569" font-size="14"></tspan></text>
+    <text class="mono" x="56" y="314" font-size="12" fill="#64748b">MARFLG = marijuana reported as primary, secondary, or tertiary substance · whiskers = Wilson 95% CI · results/table_b</text>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="329" rx="18" fill="none" stroke="#cbd5e1"/>
+</svg>

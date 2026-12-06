@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="210" viewBox="0 0 1200 210" role="img" aria-labelledby="kpi-t kpi-d">
+  <title id="kpi-t">Key figures</title>
+  <desc id="kpi-d">1,394,138 discharge episodes analyzed; marijuana reported in 48.6% of psychotic-disorder episodes vs 26.7% of others; adjusted odds ratio 2.78 (95% CI 2.48–3.11); about 1 in 4 induced psychoses later diagnosed schizophrenia spectrum.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="210" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    .fade { animation: fade .8s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @keyframes fade { from { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="210" fill="url(#bg)"/>
+    <g class="fade" style="animation-delay:0.15s">
+      <rect x="24.0" y="24" width="273.0" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <rect x="24.0" y="24" width="4" height="162" rx="2" fill="#94a3b8"/>
+      <text class="mono" x="48.0" y="58" font-size="12" fill="#475569">EPISODES ANALYZED</text>
+      <text class="sans" x="46.0" y="112" font-size="40" font-weight="700" fill="#0f172a">1,394,138</text>
+      <text class="sans" x="48.0" y="144" font-size="14" fill="#334155">U.S. treatment discharges,</text>
+      <text class="sans" x="48.0" y="164" font-size="14" fill="#475569">TEDS-D 2022</text>
+    </g>
+    <g class="fade" style="animation-delay:0.30s">
+      <rect x="317.0" y="24" width="273.0" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <rect x="317.0" y="24" width="4" height="162" rx="2" fill="#0891b2"/>
+      <text class="mono" x="341.0" y="58" font-size="12" fill="#475569">PSYCHOTIC DISORDERS</text>
+      <text class="sans" x="339.0" y="112" font-size="40" font-weight="700" fill="#0f172a">48.6%</text>
+      <text class="sans" x="341.0" y="144" font-size="14" fill="#334155">reported marijuana at admission</text>
+      <text class="sans" x="341.0" y="164" font-size="14" fill="#475569">vs. 26.7% of all other episodes</text>
+    </g>
+    <g class="fade" style="animation-delay:0.45s">
+      <rect x="610.0" y="24" width="273.0" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <rect x="610.0" y="24" width="4" height="162" rx="2" fill="#0891b2"/>
+      <text class="mono" x="634.0" y="58" font-size="12" fill="#475569">ADJUSTED ODDS RATIO</text>
+      <text class="sans" x="632.0" y="112" font-size="40" font-weight="700" fill="#0f172a">2.78×</text>
+      <text class="sans" x="634.0" y="144" font-size="14" fill="#334155">marijuana, psychotic disorders</text>
+      <text class="sans" x="634.0" y="164" font-size="14" fill="#475569">95% CI 2.48–3.11 · age + sex</text>
+    </g>
+    <g class="fade" style="animation-delay:0.60s">
+      <rect x="903.0" y="24" width="273.0" height="162" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+      <rect x="903.0" y="24" width="4" height="162" rx="2" fill="#6366f1"/>
+      <text class="mono" x="927.0" y="58" font-size="12" fill="#475569">REGISTRY EVIDENCE</text>
+      <text class="sans" x="925.0" y="112" font-size="40" font-weight="700" fill="#0f172a">≈ 1 in 4</text>
+      <text class="sans" x="927.0" y="144" font-size="14" fill="#334155">induced psychoses later diagnosed</text>
+      <text class="sans" x="927.0" y="164" font-size="14" fill="#475569">schizophrenia spectrum</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="209" rx="18" fill="none" stroke="#cbd5e1"/>
+</svg>

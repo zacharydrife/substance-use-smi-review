@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="or-t or-d">
+  <title id="or-t">Odds ratios for marijuana reported at admission</title>
+  <desc id="or-d">Crude: psychotic 2.60, bipolar 1.92; Adjusted for age group + sex: psychotic 2.78, bipolar 2.05; Adjusted, cannabis dx removed from reference: psychotic 3.27, bipolar 2.44.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="400" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    .fade { animation: fade .8s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @keyframes fade { from { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="400" fill="url(#bg)"/>
+    <rect width="1200" height="3" fill="url(#acc)"/>
+    <text class="mono" x="56" y="54" font-size="14" fill="#22d3ee">// finding 3 · logistic regression</text>
+    <text class="sans" x="56" y="84" font-size="24" font-weight="700" fill="#f8fafc">Odds of marijuana reported, vs. all other diagnoses</text>
+    <rect x="760" y="70" width="12" height="12" rx="3" fill="#0891b2"/><text class="sans" x="780" y="81" font-size="14" fill="#cbd5e1">Psychotic disorders</text><rect x="940" y="70" width="12" height="12" rx="3" fill="#a855f7"/><text class="sans" x="960" y="81" font-size="14" fill="#cbd5e1">Bipolar disorders</text>
+    <line x1="470.0" y1="104" x2="470.0" y2="336" stroke="#253247"/><text class="sans" x="470.0" y="354" font-size="13" fill="#94a3b8" text-anchor="middle">1×</text>
+    <line x1="648.4" y1="104" x2="648.4" y2="336" stroke="#253247"/><text class="sans" x="648.4" y="354" font-size="13" fill="#94a3b8" text-anchor="middle">1.5×</text>
+    <line x1="775.0" y1="104" x2="775.0" y2="336" stroke="#253247"/><text class="sans" x="775.0" y="354" font-size="13" fill="#94a3b8" text-anchor="middle">2×</text>
+    <line x1="953.4" y1="104" x2="953.4" y2="336" stroke="#253247"/><text class="sans" x="953.4" y="354" font-size="13" fill="#94a3b8" text-anchor="middle">3×</text>
+    <line x1="1080.0" y1="104" x2="1080.0" y2="336" stroke="#253247"/><text class="sans" x="1080.0" y="354" font-size="13" fill="#94a3b8" text-anchor="middle">4×</text>
+    <line x1="470.0" y1="100" x2="470.0" y2="338" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text class="sans" x="446" y="140" font-size="15" fill="#cbd5e1" text-anchor="end">Crude</text>
+    <g class="fade" style="animation-delay:0.30s" stroke="#f8fafc" stroke-width="2"><line x1="841.8" y1="126" x2="938.9" y2="126"/><line x1="841.8" y1="119" x2="841.8" y2="133"/><line x1="938.9" y1="119" x2="938.9" y2="133"/></g>
+    <rect class="fade" style="animation-delay:0.30s" x="883.3" y="119" width="14" height="14" rx="3" fill="#0891b2"/>
+    <text class="sans fade" style="animation-delay:0.60s" x="950.9" y="131" font-size="14" font-weight="700" fill="#f8fafc">2.60<tspan font-weight="400" fill="#94a3b8"> (2.33–2.90)</tspan></text>
+    <g class="fade" style="animation-delay:0.40s" stroke="#f8fafc" stroke-width="2"><line x1="710.9" y1="152" x2="802.3" y2="152"/><line x1="710.9" y1="145" x2="710.9" y2="159"/><line x1="802.3" y1="145" x2="802.3" y2="159"/></g>
+    <rect class="fade" style="animation-delay:0.40s" x="749.6" y="145" width="14" height="14" rx="3" fill="#a855f7"/>
+    <text class="sans fade" style="animation-delay:0.70s" x="814.3" y="157" font-size="14" font-weight="700" fill="#f8fafc">1.92<tspan font-weight="400" fill="#94a3b8"> (1.73–2.13)</tspan></text>
+    <text class="sans" x="446" y="218" font-size="15" fill="#cbd5e1" text-anchor="end">Adjusted for age group + sex</text>
+    <g class="fade" style="animation-delay:0.55s" stroke="#f8fafc" stroke-width="2"><line x1="870.0" y1="204" x2="968.9" y2="204"/><line x1="870.0" y1="197" x2="870.0" y2="211"/><line x1="968.9" y1="197" x2="968.9" y2="211"/></g>
+    <rect class="fade" style="animation-delay:0.55s" x="912.5" y="197" width="14" height="14" rx="3" fill="#0891b2"/>
+    <text class="sans fade" style="animation-delay:0.85s" x="980.9" y="209" font-size="14" font-weight="700" fill="#f8fafc">2.78<tspan font-weight="400" fill="#94a3b8"> (2.48–3.11)</tspan></text>
+    <g class="fade" style="animation-delay:0.65s" stroke="#f8fafc" stroke-width="2"><line x1="738.9" y1="230" x2="833.2" y2="230"/><line x1="738.9" y1="223" x2="738.9" y2="237"/><line x1="833.2" y1="223" x2="833.2" y2="237"/></g>
+    <rect class="fade" style="animation-delay:0.65s" x="779.0" y="223" width="14" height="14" rx="3" fill="#a855f7"/>
+    <text class="sans fade" style="animation-delay:0.95s" x="845.2" y="235" font-size="14" font-weight="700" fill="#f8fafc">2.05<tspan font-weight="400" fill="#94a3b8"> (1.84–2.28)</tspan></text>
+    <text class="sans" x="446" y="296" font-size="15" fill="#cbd5e1" text-anchor="end">Adjusted, cannabis dx removed from reference</text>
+    <g class="fade" style="animation-delay:0.80s" stroke="#f8fafc" stroke-width="2"><line x1="941.5" y1="282" x2="1039.9" y2="282"/><line x1="941.5" y1="275" x2="941.5" y2="289"/><line x1="1039.9" y1="275" x2="1039.9" y2="289"/></g>
+    <rect class="fade" style="animation-delay:0.80s" x="983.7" y="275" width="14" height="14" rx="3" fill="#0891b2"/>
+    <text class="sans fade" style="animation-delay:1.10s" x="1051.9" y="287" font-size="14" font-weight="700" fill="#f8fafc">3.27<tspan font-weight="400" fill="#94a3b8"> (2.92–3.65)</tspan></text>
+    <g class="fade" style="animation-delay:0.90s" stroke="#f8fafc" stroke-width="2"><line x1="815.0" y1="308" x2="908.5" y2="308"/><line x1="815.0" y1="301" x2="815.0" y2="315"/><line x1="908.5" y1="301" x2="908.5" y2="315"/></g>
+    <rect class="fade" style="animation-delay:0.90s" x="854.8" y="301" width="14" height="14" rx="3" fill="#a855f7"/>
+    <text class="sans fade" style="animation-delay:1.20s" x="920.5" y="313" font-size="14" font-weight="700" fill="#f8fafc">2.44<tspan font-weight="400" fill="#94a3b8"> (2.19–2.71)</tspan></text>
+    <text class="mono" x="56" y="384" font-size="12" fill="#64748b">log scale · whiskers = Wald 95% CI · reference = all other diagnoses · results/table_c</text>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="399" rx="18" fill="none" stroke="#334155"/>
+</svg>

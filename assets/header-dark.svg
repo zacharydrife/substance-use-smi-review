@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="hdr-t hdr-d">
+  <title id="hdr-t">Substance Use and Serious Mental Illness</title>
+  <desc id="hdr-d">A narrative review of substance use, especially cannabis, in schizophrenia spectrum and bipolar disorders, with a descriptive analysis of TEDS-D 2022.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b16"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#818cf8"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="280" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.4s cubic-bezier(.2,.7,.2,1) both; }
+    .fade { animation: fade .8s ease-out both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    @keyframes fade { from { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="280" fill="url(#bg)"/>
+    <defs><radialGradient id="glow" cx=".85" cy=".3" r=".5"><stop offset="0" stop-color="#6366f1" stop-opacity=".22"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1e293b"/></pattern></defs>
+    <rect width="1200" height="280" fill="url(#grid)" opacity=".7"/>
+    <rect width="1200" height="280" fill="url(#glow)"/>
+    <rect width="1200" height="3" fill="url(#acc)"/>
+    <text class="mono" x="64" y="70" font-size="15" fill="#22d3ee">~/substance-use-smi-review</text>
+    <text class="sans" x="62" y="126" font-size="46" font-weight="700" fill="#f8fafc">Substance Use and Serious Mental Illness</text>
+    <text class="sans" x="64" y="166" font-size="20" font-weight="600" fill="url(#acc)">A narrative review with descriptive analysis of treatment discharge data</text>
+    <text class="sans" x="64" y="206" font-size="16" fill="#cbd5e1">Cannabis · schizophrenia spectrum · bipolar disorder · TEDS-D 2022 (SAMHSA)</text>
+    <rect x="64" y="226" width="206" height="28" rx="14" fill="none" stroke="#334155"/>
+    <circle cx="82" cy="240" r="4" fill="#c084fc"/>
+    <text class="mono" x="94" y="245" font-size="12" fill="#94a3b8">working paper · draft</text>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="279" rx="18" fill="none" stroke="#334155"/>
+</svg>
