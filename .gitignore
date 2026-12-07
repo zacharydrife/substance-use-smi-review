@@ -1,6 +1,8 @@
 # Raw data (see data/README.md)
 data/*
 !data/README.md
+!data/tedsd_puf_2022.csv.gz
+!data/TEDS-D-2022-DS0001-info-codebook_v1.pdf
 
 # Quarto / R build output
 _output/

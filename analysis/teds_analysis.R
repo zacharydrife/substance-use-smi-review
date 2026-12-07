@@ -2,7 +2,7 @@
 #
 #   Rscript analysis/teds_analysis.R
 #
-# Reads data/tedsd_puf_2022.csv and writes these tables to results/:
+# Reads data/tedsd_puf_2022.csv (or the committed .csv.gz) and writes these tables to results/:
 #   table_a_cooccurrence_by_substance.csv  co-occurring mental disorder by primary substance
 #   table_b_cannabis_by_diagnosis.csv      marijuana reported at admission by diagnosis group
 #   table_c_adjusted_model.csv             logistic model of (b), adjusted for age group and sex,
@@ -18,10 +18,18 @@ suppressPackageStartupMessages(library(data.table))
 
 data_path <- "data/tedsd_puf_2022.csv"
 out_dir   <- "results"
-if (!file.exists(data_path)) stop("Missing ", data_path, " (see data/README.md)")
+cols      <- c("SUB1", "PSYPROB", "DSMCRIT", "MARFLG", "AGE", "GENDER")
 dir.create(out_dir, showWarnings = FALSE)
 
-teds <- fread(data_path, select = c("SUB1", "PSYPROB", "DSMCRIT", "MARFLG", "AGE", "GENDER"))
+# The repo ships the file gzipped (GitHub caps files at 100 MB). Decompress
+# through gzip so fread does not need the R.utils package.
+teds <- if (file.exists(data_path)) {
+  fread(data_path, select = cols)
+} else if (file.exists(paste0(data_path, ".gz"))) {
+  fread(cmd = paste("gzip -dc", shQuote(paste0(data_path, ".gz"))), select = cols)
+} else {
+  stop("Missing ", data_path, "(.gz) (see data/README.md)")
+}
 n_total <- nrow(teds)
 
 # Wilson score interval for a binomial proportion, returned in percent.
