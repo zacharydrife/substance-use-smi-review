@@ -17,8 +17,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/kpis-dark.svg">
-  <img src="assets/kpis-light.svg" alt="1,394,138 discharge episodes analyzed. Marijuana reported in 48.6% of psychotic-disorder episodes vs 26.7% of others. Adjusted odds ratio 2.78 (95% CI 2.48–3.11). About 1 in 4 induced psychoses later diagnosed schizophrenia spectrum." width="100%">
+  <img src="assets/kpis-light.svg" alt="1,394,138 discharge episodes analyzed. Marijuana reported in 48.6% of psychotic-disorder episodes vs 26.7% of others. Adjusted odds ratio 2.78 (95% CI 2.48–3.11). About 1 in 4 induced psychoses later diagnosed schizophrenia spectrum (Bramness et al., 2024; Myran et al., 2023; Rognli et al., 2023)." width="100%">
 </picture>
+
+<sub>TEDS-D figures: Substance Abuse and Mental Health Services Administration (SAMHSA, 2024b). Registry figure: Bramness et al. (2024); Myran et al. (2023); Rognli et al. (2023).</sub>
 
 <br/><br/>
 
@@ -29,6 +31,7 @@
 <a href="#findings"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/findings-dark.svg"><img src="assets/nav/findings-light.svg" alt="Findings" height="40"></picture></a>
 <a href="#critique"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/critique-dark.svg"><img src="assets/nav/critique-light.svg" alt="Critique" height="40"></picture></a>
 <a href="#conclusion"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/conclusion-dark.svg"><img src="assets/nav/conclusion-light.svg" alt="Conclusion" height="40"></picture></a>
+<a href="#references"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/references-dark.svg"><img src="assets/nav/references-light.svg" alt="References" height="40"></picture></a>
 
 </div>
 
@@ -41,9 +44,9 @@
 
 **The question.** Substance-induced psychosis is one of the few psychiatric diagnoses defined by what is presumed to cause it. A clinician who makes that diagnosis is betting that the psychosis belongs to the drug and will go when the drug goes. This project asks how often that bet is wrong, and what cannabis has to do with it.
 
-**What the literature says.** Large registry studies from Canada and Norway followed thousands of people after a first induced psychosis. Roughly one in four were later diagnosed with a schizophrenia spectrum disorder, and cannabis carried the highest risk of any substance. Case-control and registry work adds a dose gradient: daily and high-potency use is associated with more psychosis, most strongly in young men.
+**What the literature says.** Large registry studies from Canada and Norway followed thousands of people after a first induced psychosis (Myran et al., 2023; Rognli et al., 2023). Roughly one in four were later diagnosed with a schizophrenia spectrum disorder, and cannabis carried the highest risk of any substance (Bramness et al., 2024; Myran et al., 2023; Rognli et al., 2023). Case-control and registry work adds a dose gradient: daily and high-potency use is associated with more psychosis, most strongly in young men (Di Forti et al., 2019; Hjorthøj et al., 2023).
 
-**What the data adds.** U.S. treatment discharge data (TEDS-D 2022, 1.39 million episodes) give a second view. Starting from the **substance**, cannabis is unremarkable: about half of episodes carry a co-occurring mental disorder whatever the primary drug. Starting from the **diagnosis**, the picture flips. Marijuana was reported in 48.6% of episodes with a psychotic disorder and 41.1% with bipolar disorder, against 26.7% of everyone else. The gap held after adjusting for age and sex, and widened when cannabis use disorder diagnoses were taken out of the comparison group.
+**What the data adds.** U.S. treatment discharge data (TEDS-D 2022, 1.39 million episodes; SAMHSA, 2024b) give a second view. Starting from the **substance**, cannabis is unremarkable: about half of episodes carry a co-occurring mental disorder whatever the primary drug. Starting from the **diagnosis**, the picture flips. Marijuana was reported in 48.6% of episodes with a psychotic disorder and 41.1% with bipolar disorder, against 26.7% of everyone else. The gap held after adjusting for age and sex, and widened when cannabis use disorder diagnoses were taken out of the comparison group.
 
 **The takeaway.** The evidence is consistent and observational. It shows that cannabis and psychotic disorders travel together, and that an induced psychosis is often the first sign of something lasting. It does not show that cannabis causes either. Clinically, an induced psychosis should open a period of follow-up, not close the case.
 
@@ -86,12 +89,12 @@ Two kinds of evidence were gathered: published studies, and one national adminis
 
 **Literature.** Narrative review, single author. Sources were chosen to answer the three research questions.
 
-- Diagnostic framework from the DSM-5-TR and its companion texts
+- Diagnostic framework from the DSM-5-TR (American Psychiatric Association, 2022) and its companion texts (First, 2024; Lewis-Fernández et al., 2016; Nau & Warm, 2014)
 - Primary studies: peer-reviewed, published 2019 or later, with large population, registry, or multisite samples
 - Two reviews for context
 - Every DOI was resolved, and figures were checked against the original abstract or full text where available
 
-**Data.** [TEDS-D 2022](data/README.md), SAMHSA's public-use file of discharges from state-licensed or certified substance use treatment centers that receive public funding: 1,394,138 records and 76 variables. The file and its codebook are included in [`data/`](data/), gzipped to fit GitHub's size limit, with SHA-256 checksums.
+**Data.** [TEDS-D 2022](data/README.md), SAMHSA's public-use file of discharges from state-licensed or certified substance use treatment centers that receive public funding: 1,394,138 records and 76 variables (Substance Abuse and Mental Health Services Administration [SAMHSA], 2024b; codebook: SAMHSA, 2024a). The file and its codebook are included in [`data/`](data/), gzipped to fit GitHub's size limit, with SHA-256 checksums.
 
 | Variable | What it records | Role |
 | :------- | :-------------- | :--- |
@@ -140,6 +143,8 @@ The paper reads its tables straight from `results/` and stops rendering if the n
   <source media="(prefers-color-scheme: dark)" srcset="assets/literature-dark.svg">
   <img src="assets/literature-light.svg" alt="Ontario, 3 years: general population 0.1%, substance-induced psychosis 18.5%, cannabis-induced 26.0% later diagnosed schizophrenia spectrum. Norway, 6 years: 27.6% to schizophrenia spectrum, 4.5% to bipolar disorder." width="100%">
 </picture>
+
+<sub>Sources: Myran et al. (2023), Ontario; Rognli et al. (2023), Norway.</sub>
 
 <details>
 <summary><b>Summary of primary studies</b> &nbsp;<code>5 studies</code></summary>
@@ -239,8 +244,8 @@ Every study here is observational. Each shows an association, and three other ex
 <summary><b>Further caveats</b> &nbsp;<code>3 items</code></summary>
 <br/>
 
-- **Attributable fractions** (12.2% of first-episode psychosis across EU-GEI sites, one fifth of schizophrenia among young Danish men) assume causality, as both study teams state. Treat them as upper bounds, most useful for comparing places and time periods.
-- **Bipolar disorder** has thinner evidence. Only one primary study reports bipolar outcomes, and its transition rate (4.5%) is one sixth of the schizophrenia spectrum rate. Claims about cannabis and bipolar disorder should be weaker than claims about psychosis.
+- **Attributable fractions** (12.2% of first-episode psychosis across EU-GEI sites, Di Forti et al., 2019; one fifth of schizophrenia among young Danish men, Hjorthøj et al., 2023) assume causality, as both study teams state. Treat them as upper bounds, most useful for comparing places and time periods.
+- **Bipolar disorder** has thinner evidence. Only one primary study reports bipolar outcomes (Rognli et al., 2023), and its transition rate (4.5%) is one sixth of the schizophrenia spectrum rate. Claims about cannabis and bipolar disorder should be weaker than claims about psychosis.
 - **The `PSYPROB` flag is blunt.** It lumps anxiety and depression with schizophrenia in a single yes/no item. That likely explains why cannabis does not stand out in Finding 1.
 
 </details>
@@ -257,12 +262,50 @@ Narrative, not systematic: one author, no registered protocol, no reproducible s
 
 ## Conclusion
 
-1. **An induced psychosis is often the start of something lasting.** About one in four people later receive a schizophrenia spectrum diagnosis, and cannabis carries the highest risk of any substance studied.
+1. **An induced psychosis is often the start of something lasting.** About one in four people later receive a schizophrenia spectrum diagnosis, and cannabis carries the highest risk of any substance studied (Bramness et al., 2024; Myran et al., 2023; Rognli et al., 2023).
 2. **Cannabis and psychotic disorders travel together** in U.S. treatment data. The gap holds after adjusting for age and sex, and both SMI groups report marijuana more often than episodes with other mental health diagnoses (32.4%).
 3. **None of this establishes cause**, and the evidence for bipolar disorder is weaker than for psychosis.
 
 > [!IMPORTANT]
 > **For practice:** a diagnosis of substance-induced psychosis should start sustained follow-up, not end the episode. Emergency and treatment contacts are a chance for early intervention. Screening for childhood trauma in people who present with paranoia may identify those for whom cannabis carries the most risk.
+
+<p align="right"><a href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/top-dark.svg"><img src="assets/nav/top-light.svg" alt="Back to top" height="32"></picture></a></p>
+
+## References
+
+APA 7. Generated from [`references.bib`](references.bib) by [`assets/build.py`](assets/build.py) with `pandoc --citeproc`; the same list as the paper. Do not edit by hand.
+
+<!-- references:start -->
+
+American Psychiatric Association. (2022). *Diagnostic and statistical manual of mental disorders* (5th ed., text rev.). <https://doi.org/10.1176/appi.books.9780890425787>
+
+Bramness, J. G., Hjorthøj, C., Niemelä, S., Taipale, H., & Rognli, E. B. (2024). Discussing the concept of substance-induced psychosis (SIP). *Psychological Medicine*, *54*(11), 2852–2856. <https://doi.org/10.1017/S0033291724001442>
+
+Di Forti, M., Quattrone, D., Freeman, T. P., Tripoli, G., Gayer-Anderson, C., Quigley, H., Rodriguez, V., Jongsma, H. E., Ferraro, L., La Cascia, C., La Barbera, D., Tarricone, I., Berardi, D., Szöke, A., Arango, C., Tortelli, A., Velthorst, E., Bernardo, M., Del-Ben, C. M., … EU-GEI WP2 Group. (2019). The contribution of cannabis use to variation in the incidence of psychotic disorder across Europe (EU-GEI): A multicentre case-control study. *The Lancet Psychiatry*, *6*(5), 427–436. <https://doi.org/10.1016/S2215-0366(19)30048-3>
+
+Fiorentini, A., Cantù, F., Crisanti, C., Cereda, G., Oldani, L., & Brambilla, P. (2021). Substance-induced psychoses: An updated literature review. *Frontiers in Psychiatry*, *12*, 694863. <https://doi.org/10.3389/fpsyt.2021.694863>
+
+First, M. B. (2024). *DSM-5-TR handbook of differential diagnosis*. American Psychiatric Association Publishing. <https://doi.org/10.1176/appi.books.9781615375363>
+
+Hjorthøj, C., Compton, W., Starzer, M., Nordholm, D., Einstein, E., Erlangsen, A., Nordentoft, M., Volkow, N. D., & Han, B. (2023). Association between cannabis use disorder and schizophrenia stronger in young males than in females. *Psychological Medicine*, *53*(15), 7322–7328. <https://doi.org/10.1017/S0033291723000880>
+
+Lewis-Fernández, R., Aggarwal, N. K., Hinton, L., Hinton, D. E., & Kirmayer, L. J. (Eds.). (2016). *DSM-5 handbook on the Cultural Formulation Interview*. American Psychiatric Publishing. <https://doi.org/10.1176/appi.books.9781615373567>
+
+Myran, D. T., Harrison, L. D., Pugliese, M., Solmi, M., Anderson, K. K., Fiedorowicz, J. G., Perlman, C. M., Webber, C., Finkelstein, Y., & Tanuseputro, P. (2023). Transition to schizophrenia spectrum disorder following emergency department visits due to substance use with and without psychosis. *JAMA Psychiatry*, *80*(11), 1169–1174. <https://doi.org/10.1001/jamapsychiatry.2023.3582>
+
+Nau, M., & Warm, H. (2014). Psychosis and cannabis. In J. W. Barnhill (Ed.), *DSM-5 clinical cases* (pp. 40–42). American Psychiatric Publishing. <https://doi.org/10.1176/appi.books.9781585624836>
+
+Rognli, E. B., Heiberg, I. H., Jacobsen, B. K., Høye, A., & Bramness, J. G. (2023). Transition from substance-induced psychosis to schizophrenia spectrum disorder or bipolar disorder. *American Journal of Psychiatry*, *180*(6), 437–444. <https://doi.org/10.1176/appi.ajp.22010076>
+
+Substance Abuse and Mental Health Services Administration. (2024a). *Treatment Episode Data Set Discharges (TEDS-D) 2022: Public use file (PUF) codebook*. <https://www.samhsa.gov/data/>
+
+Substance Abuse and Mental Health Services Administration. (2024b). *Treatment Episode Data Set—Discharges (TEDS-D), 2022* \[Data set\]. <https://www.samhsa.gov/data/dataset/teds-d-2022-ds0001-teds-d-2022-ds0001>
+
+Substance Abuse and Mental Health Services Administration. (2026). *Key substance use and mental health indicators in the United States: Results from the 2025 National Survey on Drug Use and Health* (HHS Publication No. PEP26-07-010, NSDUH Series H-61). <https://www.samhsa.gov/data/report/2025-nsduh-annual-national-report>
+
+Trotta, G., Spinazzola, E., Degen, H., Li, Z., Austin-Zimmerman, I., Leung, B. M., Lang, Y., Rodriguez, V., Aas, M., Sideli, L., Wolff, K., Freeman, T. P., Murray, R. M., Wong, C. C. Y., Alameda, L., & Di Forti, M. (2025). The impact of childhood trauma and cannabis use on paranoia: A structural equation model approach. *Psychological Medicine*, *55*, e220. <https://doi.org/10.1017/S0033291725101190>
+
+<!-- references:end -->
 
 <p align="right"><a href="#top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav/top-dark.svg"><img src="assets/nav/top-light.svg" alt="Back to top" height="32"></picture></a></p>
 
@@ -275,7 +318,7 @@ Requires R and [Quarto](https://quarto.org). The data is already in `data/` (see
 ```sh
 Rscript analysis/teds_analysis.R   # writes results/*.csv
 quarto render                      # renders the paper to HTML and PDF
-python3 assets/build.py            # regenerates the README charts from results/
+python3 assets/build.py            # regenerates the README charts and References list
 ```
 
 <details>

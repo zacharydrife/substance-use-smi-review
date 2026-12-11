@@ -6,9 +6,8 @@
 @book{apa2022dsm,
   author    = {{American Psychiatric Association}},
   title     = {Diagnostic and Statistical Manual of Mental Disorders},
-  edition   = {5th, text rev.},
+  edition   = {5th ed., text rev.},
   year      = {2022},
-  publisher = {American Psychiatric Association Publishing},
   doi       = {10.1176/appi.books.9780890425787}
 }
 
@@ -22,7 +21,7 @@
 
 @book{lewisfernandez2016cfi,
   editor    = {Lewis-Fernández, Roberto and Aggarwal, Neil Krishan and Hinton, Ladson and Hinton, Devon E. and Kirmayer, Laurence J.},
-  title     = {{DSM-5} Handbook on the Cultural Formulation Interview},
+  title     = {{DSM-5} Handbook on the {Cultural Formulation Interview}},
   year      = {2016},
   publisher = {American Psychiatric Publishing},
   doi       = {10.1176/appi.books.9781615373567}
@@ -120,20 +119,31 @@
 
 % ── Data sources ─────────────────────────────────────────────────────────────
 
+% The landing page calls this the "2025 NSDUH Annual National Report"; the
+% report's own title is the "Key ... Indicators" title below. Report number and
+% series from samhsa.gov.
 @report{samhsa2026nsduh,
-  author      = {{Substance Abuse and Mental Health Services Administration}},
+  author      = {{{Substance Abuse and Mental Health Services Administration}}},
   title       = {Key Substance Use and Mental Health Indicators in the {United States}: Results from the 2025 {National Survey on Drug Use and Health}},
-  type        = {HHS Publication No. PEP26-07-010, NSDUH Series H-61},
-  institution = {Center for Behavioral Health Statistics and Quality, Substance Abuse and Mental Health Services Administration},
+  type        = {HHS Publication No.},
+  number      = {PEP26-07-010, NSDUH Series H-61},
   year        = {2026},
-  url         = {https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/national-releases}
+  url         = {https://www.samhsa.gov/data/report/2025-nsduh-annual-national-report}
 }
 
+% Title, year and URL from the codebook's own Recommended Citation (p. ii).
 @manual{samhsa2024tedsd,
-  author       = {{Substance Abuse and Mental Health Services Administration}},
-  title        = {Treatment Episode Data Set Discharges ({TEDS-D}) 2022: Public Use File ({PUF}) Codebook},
-  organization = {Center for Behavioral Health Statistics and Quality, Substance Abuse and Mental Health Services Administration},
-  address      = {Rockville, MD},
+  author       = {{{Substance Abuse and Mental Health Services Administration}}},
+  title        = {{Treatment Episode Data Set Discharges} ({TEDS-D}) 2022: Public Use File (PUF) Codebook},
   year         = {2024},
   url          = {https://www.samhsa.gov/data/}
+}
+
+% The public-use file itself. Title as on SAMHSA's data set page and the
+% codebook (p. 2); the codebook states "Released 2024".
+@dataset{samhsa2024tedsddata,
+  author       = {{{Substance Abuse and Mental Health Services Administration}}},
+  title        = {{Treatment Episode Data Set---Discharges} ({TEDS-D}), 2022},
+  year         = {2024},
+  url          = {https://www.samhsa.gov/data/dataset/teds-d-2022-ds0001-teds-d-2022-ds0001}
 }

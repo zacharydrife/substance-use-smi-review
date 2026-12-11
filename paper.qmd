@@ -65,7 +65,7 @@ stopifnot(
 )
 ```
 
-The descriptive analysis uses the Treatment Episode Data Set: Discharges (TEDS-D) for 2022, a public-use file of `r N(1)` discharges from state-licensed or certified substance use treatment centers in the United States that receive public funding [@samhsa2024tedsd]. Each record is a treatment episode, not a person, so one person treated twice in the year appears twice.
+The descriptive analysis uses the Treatment Episode Data Set: Discharges (TEDS-D) for 2022, a public-use file of `r N(1)` discharges from state-licensed or certified substance use treatment centers in the United States that receive public funding [@samhsa2024tedsd; @samhsa2024tedsddata]. Each record is a treatment episode, not a person, so one person treated twice in the year appears twice.
 
 Four variables were used. `SUB1` records the primary substance at admission. `PSYPROB` records whether the client had co-occurring mental and substance use disorders. `DSMCRIT` records a single DSM or ICD diagnosis grouped into 19 categories, two of which are schizophrenia/other psychotic disorders and bipolar disorders. `MARFLG` flags whether marijuana or hashish was reported as the primary, secondary, or tertiary substance at admission. Age group and sex were used as adjustment variables.
 

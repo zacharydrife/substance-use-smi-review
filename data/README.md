@@ -5,7 +5,7 @@
 - **Publisher:** Substance Abuse and Mental Health Services Administration (SAMHSA)
 - **File:** `tedsd_puf_2022.csv.gz` (public-use file, 1,394,138 discharge records, 76 variables)
 - **Codebook:** `TEDS-D-2022-DS0001-info-codebook_v1.pdf`
-- **Original source:** SAMHSA Data Archive, TEDS-D 2022 public-use file (<https://www.samhsa.gov/data/>)
+- **Original source:** SAMHSA, TEDS-D 2022 data set page (<https://www.samhsa.gov/data/dataset/teds-d-2022-ds0001-teds-d-2022-ds0001>)
 
 The CSV is gzipped because GitHub rejects files over 100 MB (253 MB uncompressed, 26 MB compressed). It is byte-for-byte the file SAMHSA distributes. `analysis/teds_analysis.R` reads the `.gz` directly, or a plain `tedsd_puf_2022.csv` if one is present. To get the CSV:
 
@@ -29,7 +29,13 @@ SAMHSA de-identifies the public-use file (top- and bottom-coding, data swapping)
 
 ### Citation
 
-Substance Abuse and Mental Health Services Administration. (2024). *Treatment Episode Data Set Discharges (TEDS-D) 2022: Public Use File (PUF) Codebook.* Rockville, MD: Center for Behavioral Health Statistics and Quality, Substance Abuse and Mental Health Services Administration.
+APA 7. Cite the data set (2024b) and, where the variable coding matters, its codebook (2024a):
+
+Substance Abuse and Mental Health Services Administration. (2024a). *Treatment Episode Data Set Discharges (TEDS-D) 2022: Public use file (PUF) codebook*. https://www.samhsa.gov/data/
+
+Substance Abuse and Mental Health Services Administration. (2024b). *Treatment Episode Data Set—Discharges (TEDS-D), 2022* [Data set]. https://www.samhsa.gov/data/dataset/teds-d-2022-ds0001-teds-d-2022-ds0001
+
+The "a"/"b" suffixes match the paper's reference list, where both works share an author and year. The BibTeX keys are `samhsa2024tedsddata` and `samhsa2024tedsd` in [`../references.bib`](../references.bib).
 
 ## Unit of analysis
 

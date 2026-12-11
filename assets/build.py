@@ -10,9 +10,16 @@ Design rules:
 - Palette matches the profile README (validated for CVD and contrast).
   Psychotic disorders = cyan, bipolar = violet, reference = slate.
 - Text uses ink tokens, never data colors.
+
+It also regenerates the README "References" section: pandoc --citeproc renders
+every work cited in paper.qmd from references.bib with the paper's own CSL (APA 7)
+and splices the result between the <!-- references:start/end --> markers.
 """
 import csv
 import math
+import re
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -320,7 +327,7 @@ def forest(t):
 # ── Nav pills (the method, as a numbered stepper) ────────────────────────────
 NAV = [("narrative", "Narrative", "00"), ("assumptions", "Assumptions", "01"), ("collection", "Collection", "02"),
        ("analysis", "Analysis", "03"), ("findings", "Findings", "04"), ("critique", "Critique", "05"),
-       ("conclusion", "Conclusion", "06")]
+       ("conclusion", "Conclusion", "06"), ("references", "References", "07")]
 
 
 def pill(t, label, n):
@@ -344,6 +351,33 @@ def top_pill(t):
 '''
 
 
+# ── README references (generated, never hand-typed) ──────────────────────────
+REPO = ROOT.parent
+START, END = "<!-- references:start -->", "<!-- references:end -->"
+
+
+def readme_references():
+    """Render the paper's reference list with citeproc and splice it into README.md."""
+    pandoc = shutil.which("pandoc")
+    if not pandoc:
+        raise SystemExit("pandoc not found: install it (or use `quarto pandoc`) to rebuild README references")
+    qmd = (REPO / "paper.qmd").read_text()
+    front = qmd.split("---", 2)[1]
+    bib = re.search(r"^bibliography:\s*(\S+)", front, re.M).group(1)
+    csl = re.search(r"^csl:\s*(\S+)", front, re.M).group(1)
+    keys = set(re.findall(r"^@\w+\{([^,\s]+),", (REPO / bib).read_text(), re.M))
+    cited = sorted(k for k in set(re.findall(r"@([A-Za-z0-9_:-]+)", qmd)) if k in keys)
+    doc = "---\nnocite: |\n  " + ", ".join("@" + k for k in cited) + "\n---\n"
+    out = subprocess.run([pandoc, "--citeproc", "--bibliography", str(REPO / bib), "--csl", csl,
+                          "-f", "markdown", "-t", "gfm-raw_html", "--wrap=none"],
+                         input=doc, capture_output=True, text=True, check=True).stdout.strip()
+    readme = REPO / "README.md"
+    text = readme.read_text()
+    i, j = text.index(START), text.index(END)
+    readme.write_text(text[:i + len(START)] + "\n\n" + out + "\n\n" + text[j:])
+    print("README references:", len(cited), "works")
+
+
 def main():
     (ROOT / "nav").mkdir(exist_ok=True)
     figs = (("header", header), ("kpis", kpis), ("sample-flow", sample_flow), ("literature", literature),
@@ -355,6 +389,7 @@ def main():
             (ROOT / "nav" / f"{slug}-{mode}.svg").write_text(pill(t, label, n))
         (ROOT / "nav" / f"top-{mode}.svg").write_text(top_pill(t))
     print("built", len(list(ROOT.rglob("*.svg"))), "svgs")
+    readme_references()
 
 
 if __name__ == "__main__":
