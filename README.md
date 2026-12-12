@@ -301,7 +301,7 @@ Substance Abuse and Mental Health Services Administration. (2024a). *Treatment E
 
 Substance Abuse and Mental Health Services Administration. (2024b). *Treatment Episode Data Set—Discharges (TEDS-D), 2022* \[Data set\]. <https://www.samhsa.gov/data/dataset/teds-d-2022-ds0001-teds-d-2022-ds0001>
 
-Substance Abuse and Mental Health Services Administration. (2026). *Key substance use and mental health indicators in the United States: Results from the 2025 National Survey on Drug Use and Health* (HHS Publication No. PEP26-07-010, NSDUH Series H-61). <https://www.samhsa.gov/data/report/2025-nsduh-annual-national-report>
+Substance Abuse and Mental Health Services Administration. (2026). *Key substance use and mental health indicators in the United States: Results from the 2025 National Survey on Drug Use and Health* (HHS Publication No. PEP26-07-010, NSDUH Series H-61). Center for Behavioral Health Statistics and Quality, Substance Abuse and Mental Health Services Administration. <https://www.samhsa.gov/data/report/2025-nsduh-annual-national-report>
 
 Trotta, G., Spinazzola, E., Degen, H., Li, Z., Austin-Zimmerman, I., Leung, B. M., Lang, Y., Rodriguez, V., Aas, M., Sideli, L., Wolff, K., Freeman, T. P., Murray, R. M., Wong, C. C. Y., Alameda, L., & Di Forti, M. (2025). The impact of childhood trauma and cannabis use on paranoia: A structural equation model approach. *Psychological Medicine*, *55*, e220. <https://doi.org/10.1017/S0033291725101190>
 
